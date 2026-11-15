@@ -2,17 +2,39 @@ import { ApiError } from "@/lib/api";
 import { authApi, User } from "@/lib/auth-api";
 import { getTokens } from "@/lib/session";
 import {
+  MutationCache,
+  QueryCache,
   QueryClient,
   useMutation,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
 
-export const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 5 * 60_1000, retry: 1 } },
-});
-
 export const SESSION_KEY = ["session"] as const;
+
+/**
+ * A 401 means the refresh token is gone. Drop the cached session so the root
+ * navigator falls back to the login screen instead of stranding the user.
+ */
+function handleAuthError(error: unknown) {
+  if (error instanceof ApiError && error.status === 401) {
+    queryClient.setQueryData(SESSION_KEY, null);
+  }
+}
+
+export const queryClient = new QueryClient({
+  queryCache: new QueryCache({ onError: handleAuthError }),
+  mutationCache: new MutationCache({ onError: handleAuthError }),
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60_000,
+      // Retrying a 401 cannot succeed: the access token was already refreshed.
+      retry: (failureCount, error) =>
+        !(error instanceof ApiError && error.status === 401) &&
+        failureCount < 1,
+    },
+  },
+});
 
 export function useSession() {
   return useQuery<User | null>({
