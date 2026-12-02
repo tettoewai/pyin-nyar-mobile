@@ -256,7 +256,6 @@ export default function LoginPage() {
       } else {
         await login.mutateAsync([email.trim(), password]);
       }
-      console.log("Logged in successfully");
       router.replace("/private/(tabs)");
     } catch (e) {
       setFormError(
