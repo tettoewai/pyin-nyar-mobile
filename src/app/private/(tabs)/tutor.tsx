@@ -28,6 +28,7 @@ type Teacher = {
   pinned?: boolean;
 };
 
+// MOCK: invented tutors, threads and unread counts.
 export const TEACHERS: Teacher[] = [
   {
     id: "saya_maung",
@@ -107,6 +108,7 @@ export const TEACHERS: Teacher[] = [
   },
 ];
 
+// MOCK: fixed subject filter list.
 const FILTERS = [
   "All",
   "Maths",

@@ -52,6 +52,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const TEACHER_AVATAR =
   "https://storage.googleapis.com/banani-generated-images/generated-images/25d56666-863f-48f1-8118-82fb9938006f.jpg";
 
+// MOCK: placeholder subject cards; replace with the public subject reads.
 const SUBJECTS = [
   {
     ...SUBJECT_META.maths,
@@ -91,6 +92,7 @@ const SUBJECTS = [
   },
 ];
 
+// MOCK: invented practice results and progress.
 const PRACTICE_ITEMS = [
   {
     id: "maths-fix",
@@ -114,12 +116,14 @@ const PRACTICE_ITEMS = [
   },
 ];
 
+// MOCK: canned tutor prompts.
 const SUGGESTIONS = [
   "မင်္ဂလာပါ ဆရာမ",
   "ဒီနေ့ ဘာသင်မှာလဲ?",
   "What is Newton's 2nd law",
 ];
 
+// MOCK: fake peer avatars for the study-group card.
 const GROUP_AVATARS = [
   { initials: "AK", color: "bg-emerald-600" },
   { initials: "RS", color: "bg-cyan-600" },

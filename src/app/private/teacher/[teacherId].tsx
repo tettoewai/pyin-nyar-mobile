@@ -49,6 +49,7 @@ const TEACHER_META: Record<string, { name: string; subject: string }> = {
   sayarma_hla: { name: "Sayarma Hla", subject: "မြန်မာ · Myanmar" },
 };
 
+// MOCK: invented teacher figures.
 const STATS = [
   { value: "2.4K", label: "Students", icon: Users, iconClass: "text-primary" },
   { value: "340", label: "Lessons", icon: BookOpen, iconClass: "text-primary" },
@@ -61,6 +62,7 @@ const STATS = [
   },
 ];
 
+// MOCK: invented specialities.
 const SPECIALTIES = [
   "Quadratic Eq.",
   "Trigonometry",
@@ -70,6 +72,7 @@ const SPECIALTIES = [
   "Matric Prep",
 ];
 
+// MOCK: invented chapter list; not read from the curriculum.
 const CHAPTERS = [
   {
     title: "ကိန်းဂဏန်း",
@@ -93,6 +96,7 @@ const CHAPTERS = [
   },
 ];
 
+// MOCK: invented rating distribution.
 const RATING_BARS = [
   { star: "5", width: "90%" },
   { star: "4", width: "7%" },
@@ -101,6 +105,7 @@ const RATING_BARS = [
   { star: "1", width: "0%" },
 ];
 
+// MOCK: invented reviews.
 const REVIEWS = [
   {
     name: "Ma Thiri",
@@ -321,8 +326,7 @@ export default function TeacherProfile() {
             that make hard topics feel easy.
           </Text>
           <Text className="font-body font-medium text-sm text-muted-foreground mt-1 leading-loose">
-            သင်္ချာဖြေဆိုနည်းများကို မြန်မာဘာသာနှင့် English နှစ်မျိုးနှစ်ဘာသာ
-            ရှင်းပြပေးသည်။
+            သင်္ချာဖြေဆိုနည်းများကို မြန်မာဘာသာနှင့် English နှစ်မျိုးနှစ်ဘာသာ ရှင်းပြပေးသည်။
           </Text>
 
           <View className="mt-3 pt-3 border-t border-border">

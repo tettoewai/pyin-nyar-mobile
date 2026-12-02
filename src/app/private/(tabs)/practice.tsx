@@ -18,6 +18,7 @@ import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SectionHeader } from ".";
 
+// MOCK: placeholder per-subject task lists; not API-backed.
 export const subjectTasks: SubjectTask[] = [
   {
     ...SUBJECT_META.maths,
@@ -190,10 +191,7 @@ export default function Tutor() {
         </Box>
 
         <View className="mt-4">
-          <SectionHeader
-            title="QUICK PRATICE • မြန်မြန်လေ့ကျင့်"
-            action="All"
-          />
+          <SectionHeader title="QUICK PRATICE • မြန်မြန်လေ့ကျင့်" action="All" />
           <Grid className="gap-2 mt-2" _extra={{ className: "grid-cols-3" }}>
             <GridItem
               className="bg-card aspect-square p-2 flex items-center justify-center rounded-3xl gap-2"

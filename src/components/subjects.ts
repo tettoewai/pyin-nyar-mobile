@@ -9,12 +9,7 @@ import {
 } from "lucide-react-native";
 
 export type SubjectId =
-  | "maths"
-  | "physics"
-  | "chemistry"
-  | "biology"
-  | "english"
-  | "myanmar";
+  "maths" | "physics" | "chemistry" | "biology" | "english" | "myanmar";
 
 export type SubjectMeta = {
   id: SubjectId;
@@ -29,6 +24,9 @@ export type SubjectMeta = {
  * Single source of truth for subject identity (icon + colors).
  * Both the home Subjects grid and the practice subject list spread from here
  * so a subject always looks the same everywhere.
+ *
+ * MOCK: the fixed subject list (and Biology) predates the API; ids must be
+ * reconciled with `Subject.code` before this stops being fixture data.
  */
 export const SUBJECT_META: Record<SubjectId, SubjectMeta> = {
   maths: {

@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/avatar";
 import { Divider } from "@/components/ui/divider";
 
+// MOCK: signed-out marketing copy, hardcoded until real content exists.
 const FEATURES = [
   {
     icon: Brain,

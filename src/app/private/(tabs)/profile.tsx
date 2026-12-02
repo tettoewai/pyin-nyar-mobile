@@ -36,6 +36,7 @@ import { SectionHeader } from ".";
 import { subjectTasks } from "./practice";
 import { useLogout } from "@/hooks/auth";
 
+// MOCK: invented weekly activity series.
 const weekProgress = [
   { day: "MON", point: 20 },
   { day: "TUE", point: 45 },
@@ -46,6 +47,7 @@ const weekProgress = [
   { day: "SUN", point: 28 },
 ];
 
+// MOCK: invented achievements; no badge model exists yet.
 const BADGES = [
   {
     id: "streak-10",
